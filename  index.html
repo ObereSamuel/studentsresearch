@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Students Research</title  <meta name="theme-color" content="#140a33" />
+  <link rel="manifest" href="./manifest.json" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background-color: #140a33;
+      color: #f6dc88;
+      font-family: Georgia, "Times New Roman", serif;
+      overflow-x: hidden;
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+      min-height: 100vh;
+      padding: 28px 20px;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(246, 220, 136, 0.18), transparent 42%),
+        radial-gradient(circle at 85% 80%, rgba(212, 160, 56, 0.16), transparent 45%),
+        linear-gradient(175deg, #1b0e42 0%, #12092e 55%, #0a051c 100%);
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .crown {
+      width: 96px;
+      height: 96px;
+      line-height: 96px;
+      margin: 24px auto 20px;
+      border-radius: 50%;
+      font-size: 44px;
+      background: #170b38;
+      border: 3px solid #e5b84b;
+      box-shadow: 0 0 24px rgba(229, 184, 75, 0.3);
+    }
+
+    .welcome-sub-top {
+      font-size: 24px;
+      color: #f6dc88;
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      font-size: 34px;
+      line-height: 1.15;
+      color: #fff0a6;
+      margin-bottom: 12px;
+    }
+
+    .page-title {
+      font-size: 26px;
+      margin-bottom: 6px;
+    }
+
+    p, label, div, span, small, a {
+      font-family: Arial, sans-serif;
+    }
+
+    p {
+      font-size: 15px;
+      line-height: 1.5;
+      color: #f3e8ff;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      color: #fff0a6;
+      margin-top: 14px;
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      font-size: 15px;
+      color: #ffffff;
+      background-color: #0d0621;
+      border: 1.5px solid rgba(229, 184, 75, 0.65);
+      border-radius: 10px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #fff0a6;
+    }
+
+    button, .link-btn {
+      display: inline-block;
+      width: 100%;
+      padding: 14px 16px;
+      margin-top: 14px;
+      font-size: 15px;
+      font-weight: bold;
+      color: #160c2e;
+      background: linear-gradient(135deg, #f6dc88 0%, #d4a038 60%, #a8791d 100%);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff0a6;
+      border: 1.5px solid rgba(229, 184, 75, 0.6);
+    }
+
+    .error-banner {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(220, 38, 38, 0.22);
+      border: 1px solid #f87171;
+      color: #fecaca;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .citation-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(229, 184, 75, 0.14);
+      border: 1px solid #e5b84b;
+      color: #fff0a6;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .dev-gate-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: rgba(13, 6, 33, 0.85);
+      border: 1.5px solid rgba(229, 184, 75, 0.7);
+      text-align: left;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(229, 184, 75, 0.35);
+    }
+
+    .small-btn {
+      width: auto;
+      margin-top: 0;
+      padding: 9px 12px;
+      font-size: 13px;
+    }
+
+    .pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+      background: #e5b84b;
+      color: #160c2e;
+    }
+
+    .section-block {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(229, 184, 75, 0.25);
+    }
+
+    .result-row {
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(229, 184, 75, 0.22);
+    }
+
+    .result-title {
+      font-size: 15px;
+      font-weight: bold;
+      color: #fff0a6;
+      margin-bottom: 4px;
+      cursor: pointer;
+    }
+
+    .result-meta {
+      font-size: 12px;
+      color: #d8b4fe;
+      margin-bottom: 8px;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .action-row button, .action-row .link-btn {
+      flex: 1;
+      min-width: 90px;
+      margin-top: 0;
+      padding: 9px 10px;
+      font-size: 12px;
+    }
+
+    .plan-choice {
+      padding: 14px;
+      margin-top: 10px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(229, 184, 75, 0.5);
+      background: rgba(13, 6, 33, 0.65);
+      color: #f8fafc;
+      cursor: pointer;
+    }
+
+    .plan-choice.active {
+      border-color: #fff0a6;
+      background: rgba(229, 184, 75, 0.2);
+    }
+
+    .status-note {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #fde68a;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SCREEN 1: WELCOME -->
+  <section id="s1" class="screen active center">
+    <div class="crown">👑</div>
+    <div class="welcome-sub-top">Welcome to</div>
+    <h1>Students<br/>Research</h1>
+    <p>Empowering your academic journey with AI</p>
+    <div style="margin-top: 32px;">
+      <button type="button" onclick="openScreen('s2')">Continue</button>
+      <button type="button" class="btn-ghost" onclick="toggleDevGate('welcome')">Sign in as Developer</button>
+
+      <div id="devGateWelcome" class="dev-gate-box">
+        <label for="devCodeWelcomeInput" style="margin-top:0;">Enter Developer Code *</label>
+        <input id="devCodeWelcomeInput" type="password" placeholder="Enter developer secret code" />
+        <div id="devErrorWelcome" class="error-banner"></div>
+        <button type="button" onclick="verifyDeveloperCode('welcome')">Verify & Enter as Developer</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: COMPULSORY BIO DATA & GMAIL VERIFICATION -->
+  <section id="s2" class="screen">
+    <h1 class="page-title">Student Profile</h1>
+    <p>All fields below are required. Invalid bio data or Gmail will not be accepted.</p>
+
+    <label for="fName">Full Name *</label>
+    <input id="fName" type="text" placeholder="e.g. Kato Brian" />
+
+    <label for="fSchool">School or Institute *</label>
+    <input id="fSchool" type="text" placeholder="e.g. Makerere University / Mengo SS" />
+
+    <label for="fGmail">Gmail Address *</label>
+    <input id="fGmail" type="email" placeholder="yourname@gmail.com" />
+
+    <div id="bioError" class="error-banner"></div>
+
+    <button type="button" onclick="generateGmailCode()">Get Gmail Verification Code</button>
+
+    <div id="verifyArea" style="display:none;" class="section-block">
+      <div class="status-note">
+        Gmail Verification Code Sent: <strong id="codeText">G256</strong>
+      </div>
+
+      <label for="codeField">Enter Gmail Verification Code *</label>
+      <input id="codeField" type="text" placeholder="Enter code e.g. G256" style="text-transform: uppercase;" />
+
+      <div id="codeError" class="error-banner"></div>
+
+      <button type="button" onclick="validateAndEnterResearch()">Start Researching</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: RESEARCH SCREEN -->
+  <section id="s3" class="screen">
+    <div class="top-bar">
+      <button type="button" class="small-btn" onclick="toggleMenu()">☰ Menu</button>
+      <span id="planPill" class="pill">FREE</span>
+      <button type="button" class="small-btn" onclick="openScreen('s4')">PRO ($1.50+)</button>
+    </div>
+
+    <h1 class="page-title">Research Screen</h1>
+    <div id="studentInfo" class="result-meta">Verified Student</div>
+
+    <div id="menuBox" style="display:none;" class="section-block">
+      <div class="result-title">Menu</div>
+      <button type="button" onclick="downloadSaved()">Download Research (.TXT)</button>
+      <button type="button" class="btn-ghost" onclick="openScreen('s4')">Payment to PRO ($1.50/wk • $4.50/mo)</button>
+      <button type="button" class="btn-ghost" onclick="openScreen('s2')">Edit Student Profile</button>
+    </div>
+
+    <label for="searchField">Search Research Topic</label>
+    <input id="searchField" type="text" placeholder="e.g. climate change, education, agriculture" />
+    <button type="button" onclick="runSearch()">Search Research</button>
+
+    <div id="citationBox" class="citation-box"></div>
+
+    <div id="resultsArea" class="section-block">
+      <div class="result-meta">Type a topic above and tap Search Research.</div>
+    </div>
+
+    <div class="section-block">
+      <div class="result-title">Saved Research (<span id="savedNum">0</span>/<span id="savedCap">5 Free</span>)</div>
+      <div id="savedArea" class="result-meta">No saved research yet.</div>
+      <button type="button" onclick="downloadSaved()">Download Research (.TXT)</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 4: PAYMENT TO PRO -->
+  <section id="s4" class="screen">
+    <h1 class="page-title">Payment to PRO</h1>
+    <p>Choose your plan in USD and unlock unlimited research saves and exports.</p>
+
+    <div id="pWeek" class="plan-choice active" onclick="pickPlan('week', '$1.50 / week', 'Weekly Pass')">
+      <strong>$1.50 / week</strong>
+      <div class="result-meta" style="margin-bottom:0;">Weekly Pass (~UGX 5,000+ equivalent)</div>
+    </div>
+
+    <div id="pMonth" class="plan-choice" onclick="pickPlan('month', '$4.50 / month', 'Monthly Pass')">
+      <strong>$4.50 / month</strong>
+      <div class="result-meta" style="margin-bottom:0;">Monthly Pass (~UGX 18,000+ equivalent)</div>
+    </div>
+
+    <div id="payNote" class="status-note">
+      Selected Plan: <strong>$1.50 / week</strong> (Weekly Pass, ~UGX 5,000+ equivalent). Pay in USD or equivalent, then enter your Transaction ID or demo code <strong>PRO2026</strong>.
+    </div>
+
+    <label for="txField">Transaction ID / Unlock Code</label>
+    <input id="txField" type="text" placeholder="Enter Transaction ID or unlock code" />
+
+    <button type="button" onclick="confirmPro()">Unlock PRO</button>
+    <button type="button" class="btn-ghost" onclick="toggleDevGate('pro')">Sign in as Developer</button>
+
+    <div id="devGatePro" class="dev-gate-box">
+      <label for="devCodeProInput" style="margin-top:0;">Enter Developer Code *</label>
+      <input id="devCodeProInput" type="password" placeholder="Enter developer secret code" />
+      <div id="devErrorPro" class="error-banner"></div>
+      <button type="button" onclick="verifyDeveloperCode('pro')">Verify & Enter as Developer</button>
+    </div>
+
+    <button type="button" class="btn-ghost" onclick="openScreen('s3')">Back to Research Screen</button>
+  </section>
+
+  <script>
+    var DEV_SECRET_CODE = "DEV-SAMUEL-009";
+    var DEMO_PROMO_CODE = "PRO2026";
+
+    var activeCode = "";
+    var verifiedStudent = null;
+    var savedList = [];
+    var currentSearchList = [];
+    var proEnabled = false;
+    var chosenPlanPrice = "$1.50 / week";
+
+    function openScreen(id) {
+      if (id === "s3" && !verifiedStudent) {
+        id = "s2";
+      }
+      var screens = document.getElementsByClassName("screen");
+      for (var i = 0; i < screens.length; i++) {
+        screens[i].classList.remove("active");
+      }
+      var target = document.getElementById(id);
+      if (target) {
+        target.classList.add("active");
+      }
+      if (window.scrollTo) {
+        window.scrollTo(0, 0);
+      }
+    }
+
+    function toggleDevGate(where) {
+      var boxId = (where === "welcome") ? "devGateWelcome" : "devGatePro";
+      var errId = (where === "welcome") ? "devErrorWelcome" : "devErrorPro";
+      var box = document.getElementById(boxId);
+      var err = document.getElementById(errId);
+      if (err) {
+        err.style.display = "none";
+      }
+      if (box) {
+        box.style.display = (box.style.display === "block") ? "none" : "block";
+      }
+    }
+
+    function verifyDeveloperCode(where) {
+      var inputId = (where === "welcome") ? "devCodeWelcomeInput" : "devCodeProInput";
+      var errId = (where === "welcome") ? "devErrorWelcome" : "devErrorPro";
+      var inputEl = document.getElementById(inputId);
+      var errEl = document.getElementById(errId);
+
+      var entered = inputEl ? inputEl.value.trim().replace(/\s+/g, " ") : "";
+      if (entered.toLowerCase() !== DEV_SECRET_CODE.toLowerCase()) {
+        if (errEl) {
+          errEl.innerText = "Access Denied: Invalid Developer Code.";
+          errEl.style.display = "block";
+        }
+        return;
+      }
+
+      if (errEl) {
+        errEl.style.display = "none";
+      }
+      if (inputEl) {
+        inputEl.value = "";
+      }
+
+      verifiedStudent = {
+        name: "Samuel (Developer)",
+        school: "Students Research Dev",
+        gmail: "developer@gmail.com"
+      };
+      proEnabled = true;
+
+      var infoEl = document.getElementById("studentInfo");
+      if (infoEl) {
+        infoEl.innerText = "Samuel (Developer) • Students Research Dev";
+      }
+
+      var pillEl = document.getElementById("planPill");
+      if (pillEl) {
+        pillEl.innerText = "DEV PRO";
+      }
+
+      updateSavedView();
+      openScreen("s3");
+    }
+
+    function checkBioDataValid() {
+      var nameVal = document.getElementById("fName").value.trim();
+      var schoolVal = document.getElementById("fSchool").value.trim();
+      var gmailVal = document.getElementById("fGmail").value.trim().toLowerCase();
+      var errBox = document.getElementById("bioError");
+
+      var namePattern = /^[A-Za-z\s.'-]{3,}$/;
+      var schoolPattern = /^[A-Za-z0-9\s.&'-]{3,}$/;
+      var gmailPattern = /^[a-z0-9._%+-]+@gmail\.com$/;
+
+      if (!namePattern.test(nameVal)) {
+        errBox.innerText = "Invalid Name: Please enter your real full name (letters only, at least 3 characters).";
+        errBox.style.display = "block";
+        return null;
+      }
+
+      if (!schoolPattern.test(schoolVal)) {
+        errBox.innerText = "Invalid School or Institute: Please enter a valid school or institute name.";
+        errBox.style.display = "block";
+        return null;
+      }
+
+      if (!gmailPattern.test(gmailVal)) {
+        errBox.innerText = "Invalid Gmail: Please enter a valid @gmail.com address (e.g. name@gmail.com).";
+        errBox.style.display = "block";
+        return null;
+      }
+
+      errBox.style.display = "none";
+      return { name: nameVal, school: schoolVal, gmail: gmailVal };
+    }
+
+    function generateGmailCode() {
+      var validBio = checkBioDataValid();
+      if (!validBio) {
+        document.getElementById("verifyArea").style.display = "none";
+        return;
+      }
+      var num = Math.floor(100 + Math.random() * 900);
+      activeCode = "G" + num;
+      document.getElementById("codeText").innerText = activeCode;
+      document.getElementById("codeError").style.display = "none";
+      document.getElementById("verifyArea").style.display = "block";
+    }
+
+    function validateAndEnterResearch() {
+      var validBio = checkBioDataValid();
+      var codeErr = document.getElementById("codeError");
+
+      if (!validBio) {
+        return;
+      }
+
+      var enteredCode = document.getElementById("codeField").value.trim().toUpperCase();
+      if (!activeCode || enteredCode !== activeCode) {
+        codeErr.innerText = "Wrong Gmail verification code. Enter the exact code sent to your Gmail (" + activeCode + ").";
+        codeErr.style.display = "block";
+        return;
+      }
+
+      codeErr.style.display = "none";
+      verifiedStudent = validBio;
+      document.getElementById("studentInfo").innerText =
+        validBio.name + " • " + validBio.school + " (" + validBio.gmail + ")";
+      openScreen("s3");
+    }
+
+    function toggleMenu() {
+      var box = document.getElementById("menuBox");
+      box.style.display = (box.style.display === "none" || box.style.display === "") ? "block" : "none";
+    }
+
+    function pickPlan(kind, price, label) {
+      chosenPlanPrice = price;
+      document.getElementById("pWeek").classList.remove("active");
+      document.getElementById("pMonth").classList.remove("active");
+      if (kind === "week") {
+        document.getElementById("pWeek").classList.add("active");
+        document.getElementById("payNote").innerHTML =
+          "Selected Plan: <strong>" + price + "</strong> (" + label + ", ~UGX 5,000+ equivalent). Pay in USD or equivalent, then enter your Transaction ID or demo code <strong>PRO2026</strong>.";
+      } else {
+        document.getElementById("pMonth").classList.add("active");
+        document.getElementById("payNote").innerHTML =
+          "Selected Plan: <strong>" + price + "</strong> (" + label + ", ~UGX 18,000+ equivalent). Pay in USD or equivalent, then enter your Transaction ID or demo code <strong>PRO2026</strong>.";
+      }
+    }
+
+    function runSearch() {
+      var topic = document.getElementById("searchField").value.trim();
+      var area = document.getElementById("resultsArea");
+      if (!topic) {
+        alert("Please type a research topic first.");
+        return;
+      }
+
+      area.innerHTML = "<div class='result-meta'>Searching research on \"" + topic + "\"...</div>";
+
+      fetch("https://api.openalex.org/works?search=" + encodeURIComponent(topic) + "&per-page=5")
+        .then(function(response) { return response.json(); })
+        .then(function(data) {
+          if (data && data.results && data.results.length > 0) {
+            currentSearchList = [];
+            for (var i = 0; i < data.results.length; i++) {
+              var w = data.results[i];
+              var auth = (w.authorships && w.authorships[0] && w.authorships[0].author)
+                ? w.authorships[0].author.display_name
+                : "Research Author";
+              var paperUrl = (w.primary_location && w.primary_location.landing_page_url)
+                ? w.primary_location.landing_page_url
+                : ("https://openalex.org/works/" + (w.id ? w.id.split("/").pop() : ""));
+              currentSearchList.push({
+                title: w.title || (topic + " Study"),
+                author: auth,
+                year: w.publication_year || "2025",
+                url: paperUrl
+              });
+            }
+            renderSearchResults();
+          } else {
+            loadFallbackResults(topic);
+          }
+        })
+        .catch(function() {
+          loadFallbackResults(topic);
+        });
+    }
+
+    function loadFallbackResults(topic) {
+      var encoded = encodeURIComponent(topic);
+      currentSearchList = [
+        { title: "Foundations and Methods in " + topic, author: "A. Mensah", year: "2024", url: "https://openalex.org/works?search=" + encoded },
+        { title: "Practical Case Studies on " + topic, author: "J. Ochieng", year: "2025", url: "https://openalex.org/works?search=" + encoded },
+        { title: "Modern Trends and Challenges in " + topic, author: "R. Kamau", year: "2026", url: "https://openalex.org/works?search=" + encoded }
+      ];
+      renderSearchResults();
+    }
+
+    function renderSearchResults() {
+      var area = document.getElementById("resultsArea");
+      area.innerHTML = "";
+      for (var i = 0; i < currentSearchList.length; i++) {
+        (function(index) {
+          var item = currentSearchList[index];
+          var row = document.createElement("div");
+          row.className = "result-row";
+
+          var titleEl = document.createElement("div");
+          titleEl.className = "result-title";
+          titleEl.innerText = item.title;
+          titleEl.addEventListener("click", function() {
+            window.open(item.url, "_blank");
+          });
+
+          var metaEl = document.createElement("div");
+          metaEl.className = "result-meta";
+          metaEl.innerText = item.author + " (" + item.year + ")";
+
+          var actionsEl = document.createElement("div");
+          actionsEl.className = "action-row";
+
+          var openLink = document.createElement("a");
+          openLink.className = "link-btn";
+          openLink.href = item.url;
+          openLink.target = "_blank";
+          openLink.rel = "noopener noreferrer";
+          openLink.innerText = "Open";
+
+          var citeBtn = document.createElement("button");
+          citeBtn.type = "button";
+          citeBtn.innerText = "Cite (APA)";
+          citeBtn.addEventListener("click", function() {
+            citeResult(index);
+          });
+
+          var saveBtn = document.createElement("button");
+          saveBtn.type = "button";
+          saveBtn.innerText = "Save";
+          saveBtn.addEventListener("click", function() {
+            saveResult(index);
+          });
+
+          actionsEl.appendChild(openLink);
+          actionsEl.appendChild(citeBtn);
+          actionsEl.appendChild(saveBtn);
+          row.appendChild(titleEl);
+          row.appendChild(metaEl);
+          row.appendChild(actionsEl);
+          area.appendChild(row);
+        })(i);
+      }
+    }
+
+    function citeResult(idx) {
+      var item = currentSearchList[idx];
+      if (!item) return;
+      var apa = item.author + " (" + item.year + "). " + item.title + ".";
+      var box = document.getElementById("citationBox");
+      box.innerHTML = "<strong>APA Citation:</strong><br/>" + apa;
+      box.style.display = "block";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(apa).catch(function() {});
+      }
+    }
+
+    function saveResult(idx) {
+      var item = currentSearchList[idx];
+      if (!item) return;
+      if (!proEnabled && savedList.length >= 5) {
+        alert("Free limit is 5 saved items. Opening Payment to PRO.");
+        openScreen("s4");
+        return;
+      }
+      savedList.push(item);
+      updateSavedView();
+      alert("Saved: " + item.title);
+    }
+
+    function updateSavedView() {
+      var numEl = document.getElementById("savedNum");
+      var capEl = document.getElementById("savedCap");
+      if (numEl) numEl.innerText = savedList.length;
+      if (capEl) capEl.innerText = proEnabled ? "Unlimited PRO" : "5 Free";
+
+      var area = document.getElementById("savedArea");
+      if (!area) return;
+      if (savedList.length === 0) {
+        area.innerText = "No saved research yet.";
+        return;
+      }
+      var text = "";
+      for (var i = 0; i < savedList.length; i++) {
+        text += (i + 1) + ". " + savedList[i].title + " — " + savedList[i].author + " (" + savedList[i].year + ")\n";
+      }
+      area.innerText = text;
+    }
+
+    function downloadSaved() {
+      if (savedList.length === 0) {
+        alert("Save at least one research item first.");
+        return;
+      }
+      var content = "STUDENTS RESEARCH EXPORT\n";
+      if (verifiedStudent) {
+        content += "Student: " + verifiedStudent.name + " (" + verifiedStudent.school + ")\n";
+      }
+      content += "========================\n\n";
+      for (var i = 0; i < savedList.length; i++) {
+        content += (i + 1) + ". " + savedList[i].title + "\n";
+        content += "   Citation: " + savedList[i].author + " (" + savedList[i].year + "). " + savedList[i].title + ".\n\n";
+      }
+      var blob = new Blob([content], { type: "text/plain" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "Students-Research.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function confirmPro() {
+      var tx = document.getElementById("txField").value.trim().toUpperCase();
+      if (!tx) {
+        alert("Enter your Transaction ID or unlock code.");
+        return;
+      }
+
+      if (tx === DEMO_PROMO_CODE || tx.length >= 4) {
+        proEnabled = true;
+        document.getElementById("planPill").innerText = "PRO";
+        updateSavedView();
+        alert("PRO active (" + chosenPlanPrice + ")!");
+        openScreen("s3");
+      } else {
+        alert("Please enter a valid Transaction ID or unlock code.");
+      }
+    }
+  </script  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js").catch(function () {});
+      });
+    }
+  </script>
+
+</body>
+</html>

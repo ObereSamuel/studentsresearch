@@ -1,0 +1,11 @@
+{
+  "name": "Students Research",
+  "short_name": "Students Research",
+  "description": "Empowering your academic journey with AI — academic paper discovery, APA citations, and research management.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#140a33",
+  "theme_color": "#140a33"
+}
